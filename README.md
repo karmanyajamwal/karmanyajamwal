@@ -1,31 +1,35 @@
-![Karmanya Jamwal - SOC Analyst](banner.svg)
+![Karmanya Jamwal — SOC Analyst](banner.svg)
 
-**SOC Analyst | Detection Engineering | Python Security Automation | AI-Assisted Security Operations**
+During my SOC internship at **5Tattva**, I rebuilt a Windows privilege detection in DNIF. Daily alerts from that rule fell from **about 70 to 12** after deployment.
 
+I’m based in India and looking for a full-time SOC Analyst role. [Connect on LinkedIn](https://www.linkedin.com/in/karmanya-jamwal-0a5743249/)
 
-## Security operations
+## Detection and investigation work
 
-SOC Analyst Intern at **5Tattva** (January-December 2026). Investigated security alerts using DNIF HyperCloud and Wazuh, and developed production SIEM detections using DQL.
+**SOC Analyst Intern · 5Tattva · January–December 2026**
 
-Reduced one detection's daily alert volume from approximately 70 to 12. Raised and tracked approximately 85 security tickets.
+- **Windows privileges** — I correlated Event ID 4673 with identity logs so analysts could see who invoked a privilege and which account changed in the same alert.
+- **AWS identity** — I built and tested a CloudTrail rule that looks for discovery calls by the same identity after access key creation. This gives analysts more context than a key creation alert alone.
+- **Incident handling** — I investigated alerts in DNIF HyperCloud and Wazuh, raised and tracked about 85 tickets, and included remediation recommendations in client escalations.
 
-## Selected work
+## Projects
 
-**[AWS CloudTrail threat detection](https://github.com/karmanyajamwal/aws-cloudtrail-threat-detection)** - Serverless threat detection with EventBridge, Lambda, DynamoDB and SNS.
+### [AWS CloudTrail threat detection](https://github.com/karmanyajamwal/aws-cloudtrail-threat-detection)
 
-**AI SOC Copilot** - Developed a Python-based AI SOC Copilot.
+A Python project that uses EventBridge and Lambda to collect CloudTrail events. The detector compares event times and root account activity within each batch to flag unusual events.
 
-## Tools & context
+[Ingestion code](https://github.com/karmanyajamwal/aws-cloudtrail-threat-detection/blob/main/lambdas/lambda_ingest.py) · [Detection logic](https://github.com/karmanyajamwal/aws-cloudtrail-threat-detection/blob/main/lambdas/lambda_detect.py) · [Test results and known limits](https://github.com/karmanyajamwal/aws-cloudtrail-threat-detection/blob/main/tests/PHASE_3A.md)
 
-- **SIEM & detection:** DNIF HyperCloud, Wazuh, DQL, Splunk (labs)
-- **Telemetry:** Windows Event Logs, Sysmon, AWS CloudTrail
-- **Investigation:** MITRE ATT&CK, VirusTotal, AbuseIPDB
-- **Automation:** Python
+### DNIF AI SOC Copilot · Private project
 
-## Education & learning
+I built a Python tool that turns an analyst’s question into a DNIF query. The analyst can inspect the query and, with a connected SIEM, review the matching events.
 
-B.Tech in Computer Science and Engineering (AI/ML & Robotics), DIT University, 2026.
+> Show failed logins in the last hour.
 
-Preparing for CompTIA Security+.
+```text
+stream=AUTHENTICATION where Status='FAILED' | duration 1h | limit 500
+```
 
-[LinkedIn](https://www.linkedin.com/in/karmanya-jamwal-0a5743249/)
+## Background
+
+B.Tech in Computer Science and Engineering (AI/ML & Robotics), DIT University, 2026. I’m preparing for CompTIA Security+ and have practised Splunk searches, alert review and dashboard navigation in labs.
